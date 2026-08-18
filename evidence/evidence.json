@@ -1,0 +1,103 @@
+{
+  "schema": "avv.evidence/1",
+  "task_id": "20260818-164034-d8a727",
+  "repo": "dsh_avv",
+  "branch": "main",
+  "old_sha": "",
+  "new_sha": "5945d0c34fed86039105874d04602051de12d4f5",
+  "generated_at": "2026-08-18T16:40:48+0800",
+  "environment": {
+    "host": "DESKTOP-1S03SMD",
+    "python": "3.14.6",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "git": "git version 2.55.0.windows.4",
+    "builder": "mock",
+    "avv": "0.1.0"
+  },
+  "diff": {
+    "files": 2,
+    "added": 9,
+    "deleted": 0,
+    "changed": [
+      {
+        "path": "src/heartbeat.c",
+        "status": "A",
+        "added": 5,
+        "deleted": 0
+      },
+      {
+        "path": "src/main.c",
+        "status": "A",
+        "added": 4,
+        "deleted": 0
+      }
+    ]
+  },
+  "modules": {
+    "app": [
+      "src/heartbeat.c",
+      "src/main.c"
+    ]
+  },
+  "build": {
+    "ok": true,
+    "builder": "mock",
+    "artifacts": {
+      "build/firmware.bin": "dfaa177edb355de1b5c70c9b92e9746320d9af6e8c337404ece2a325c87bf007"
+    },
+    "duration_s": 0.01
+  },
+  "verdict": {
+    "level": "HIL",
+    "result": "ALL_PASS",
+    "note": "全部判据通过 | 共 1 次修复尝试 | 最后修复分支: auto-verify/main/5945d0c3/run-20260818-164034-d8a727-fix-001",
+    "fix_history": [
+      {
+        "iteration": 1,
+        "trigger": "JUDGE_FAILED",
+        "action": "replace_file",
+        "path": "src/heartbeat.c",
+        "explanation": "将宏HEARTBEAT_PERIOD_MS从87改为100，使心跳周期满足100ms±5ms要求",
+        "branch": "auto-verify/main/5945d0c3/run-20260818-164034-d8a727-fix-001",
+        "verdict_note": "heartbeat-period: 期望 100ms ± 5ms, 观测异常间隔 [80.0, 80.0, 80.0, 80.0, 80.0]"
+      }
+    ],
+    "oracle_results": [
+      {
+        "name": "heartbeat-presence",
+        "level": "L0",
+        "passed": true,
+        "detail": "通道 serial0 在 1.0s 内出现 11 帧"
+      },
+      {
+        "name": "heartbeat-crc",
+        "level": "L0",
+        "passed": true,
+        "detail": "CRC 校验: 20 帧全部通过"
+      },
+      {
+        "name": "heartbeat-period",
+        "level": "L1",
+        "passed": true,
+        "detail": "周期 100ms ± 5ms, 19 个间隔通过"
+      },
+      {
+        "name": "can-status-presence",
+        "level": "L1",
+        "passed": true,
+        "detail": "通道 can0 在 0.5s 内出现 11 帧"
+      }
+    ]
+  },
+  "fix_history": [
+    {
+      "iteration": 1,
+      "trigger": "JUDGE_FAILED",
+      "action": "replace_file",
+      "path": "src/heartbeat.c",
+      "explanation": "将宏HEARTBEAT_PERIOD_MS从87改为100，使心跳周期满足100ms±5ms要求",
+      "branch": "auto-verify/main/5945d0c3/run-20260818-164034-d8a727-fix-001",
+      "verdict_note": "heartbeat-period: 期望 100ms ± 5ms, 观测异常间隔 [80.0, 80.0, 80.0, 80.0, 80.0]"
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+# AV 验证报告 — 20260818-164034-d8a727
+
+- 仓库/分支: `dsh_avv` / `main`
+- 提交范围: `(新分支/全量)` → `5945d0c34fed`
+- 判定级别: **HIL** ｜ 结果: **ALL_PASS**
+
+> ⚠️ 全部判据通过 | 共 1 次修复尝试 | 最后修复分支: auto-verify/main/5945d0c3/run-20260818-164034-d8a727-fix-001
+
+## 变更差异
+
+文件 2 个，+9 / -0 行
+
+| 状态 | 文件 | +行 | -行 |
+|---|---|---|---|
+| A | `src/heartbeat.c` | 5 | 0 |
+| A | `src/main.c` | 4 | 0 |
+
+## 受影响模块（影响矩阵）
+
+- **app**: `src/heartbeat.c`, `src/main.c`
+
+## 构建结果
+
+- builder: `mock` ｜ 耗时 0.01s ｜ ✅ 成功
+- 制品 `build/firmware.bin` sha256=`dfaa177edb355de1…`
+
+```text
+mock build: 3 个源文件哈希完成
+```
+
+## 验证执行状态
+
+- [x] Git 变更感知与隔离检出（一次性 worktree，不触碰开发分支）
+- [x] 差异分析与影响模块映射
+- [x] 构建流水线（模拟构建器）
+- [x] 硬件在环执行（模拟器模式）
+- [x] 接口采集与判据判定
+- [x] 证据写回隔离分支
+
+## 🤖 Agent 修复历史
+
+共 1 次修复尝试：
+
+| 序号 | 触发条件 | 动作 | 文件 | 说明 | 修复分支 |
+|---|---|---|---|---|---|
+| 1 | JUDGE_FAILED | replace_file | `src/heartbeat.c` | 将宏HEARTBEAT_PERIOD_MS从87改为100，使心跳周期满足100ms±5ms要求 | `auto-verify/main/5945d0c3/run-20260818-164034-d8a727-fix-001` |
+
+## 判据结果
+
+| 规则 | 层级 | 结果 | 详情 |
+|---|---|---|---|
+| heartbeat-presence | L0 | ✅ | 通道 serial0 在 1.0s 内出现 11 帧 |
+| heartbeat-crc | L0 | ✅ | CRC 校验: 20 帧全部通过 |
+| heartbeat-period | L1 | ✅ | 周期 100ms ± 5ms, 19 个间隔通过 |
+| can-status-presence | L1 | ✅ | 通道 can0 在 0.5s 内出现 11 帧 |
+
+## 环境指纹
+
+- host: `DESKTOP-1S03SMD`
+- python: `3.14.6`
+- platform: `Windows-11-10.0.26200-SP0`
+- git: `git version 2.55.0.windows.4`
+- builder: `mock`
+- avv: `0.1.0`
+
+---
+*由 AV Agent 自动生成；本分支仅存放验证产物，请勿手工修改。*
