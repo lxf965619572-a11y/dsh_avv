@@ -1,0 +1,153 @@
+{
+  "schema": "avv.evidence/1",
+  "task_id": "20260818-183758-ef6046",
+  "repo": "dsh_avv",
+  "branch": "main",
+  "old_sha": "",
+  "new_sha": "6cb45411d9aaedc93def1de2de6b2cda767623c6",
+  "generated_at": "2026-08-18T18:38:33+0800",
+  "environment": {
+    "host": "DESKTOP-1S03SMD",
+    "python": "3.14.6",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "git": "git version 2.55.0.windows.4",
+    "builder": "mock",
+    "avv": "0.1.0"
+  },
+  "diff": {
+    "files": 4,
+    "added": 21,
+    "deleted": 0,
+    "changed": [
+      {
+        "path": "src/driver/uart.c",
+        "status": "A",
+        "added": 5,
+        "deleted": 0
+      },
+      {
+        "path": "src/heartbeat.c",
+        "status": "A",
+        "added": 5,
+        "deleted": 0
+      },
+      {
+        "path": "src/main.c",
+        "status": "A",
+        "added": 6,
+        "deleted": 0
+      },
+      {
+        "path": "src/scheduler.c",
+        "status": "A",
+        "added": 5,
+        "deleted": 0
+      }
+    ]
+  },
+  "modules": {
+    "driver": [
+      "src/driver/uart.c"
+    ],
+    "heartbeat": [
+      "src/heartbeat.c"
+    ],
+    "app": [
+      "src/main.c"
+    ],
+    "scheduler": [
+      "src/scheduler.c"
+    ]
+  },
+  "build": {
+    "ok": true,
+    "builder": "mock",
+    "artifacts": {
+      "build/firmware.bin": "371edbbbe50dea501bb12d1d055f0e2d9a4e3ef75d5228c57a81178c51ddaf93"
+    },
+    "duration_s": 0.007
+  },
+  "verdict": {
+    "level": "HIL",
+    "result": "ALL_PASS",
+    "note": "全部判据通过 | 共 2 次修复尝试 | 最后修复分支: auto-verify/main/6cb45411/run-20260818-183758-ef6046-fix-002",
+    "fix_history": [
+      {
+        "iteration": 1,
+        "trigger": "JUDGE_FAILED",
+        "action": "replace_file",
+        "path": "src/heartbeat.c",
+        "explanation": "心跳周期宏定义错误，应为100ms。同时需修改 src/scheduler.c 中 TASK_PERIOD_MS 为 50。",
+        "branch": "auto-verify/main/6cb45411/run-20260818-183758-ef6046-fix-001",
+        "verdict_note": "heartbeat-period: 期望 100ms ± 5ms, 观测异常间隔 [80.0, 80.0, 80.0, 80.0, 80.0]; task-period: 期望 50ms ± 5ms, 观测异常间隔 [30.0, 30.0, 30.0, 30.0, 30.0]"
+      },
+      {
+        "iteration": 2,
+        "trigger": "JUDGE_FAILED",
+        "action": "replace_file",
+        "path": "src/scheduler.c",
+        "explanation": "任务周期定义为30ms，与期望的50ms不符，修正为50ms",
+        "branch": "auto-verify/main/6cb45411/run-20260818-183758-ef6046-fix-002",
+        "verdict_note": "task-period: 期望 50ms ± 5ms, 观测异常间隔 [30.0, 30.0, 30.0, 30.0, 30.0]"
+      }
+    ],
+    "oracle_results": [
+      {
+        "name": "heartbeat-presence",
+        "level": "L0",
+        "passed": true,
+        "detail": "通道 serial0 在 1.0s 内出现 11 帧"
+      },
+      {
+        "name": "heartbeat-crc",
+        "level": "L0",
+        "passed": true,
+        "detail": "CRC 校验: 20 帧全部通过"
+      },
+      {
+        "name": "task-heartbeat-presence",
+        "level": "L0",
+        "passed": true,
+        "detail": "通道 serial1 在 1.0s 内出现 21 帧"
+      },
+      {
+        "name": "heartbeat-period",
+        "level": "L1",
+        "passed": true,
+        "detail": "周期 100ms ± 5ms, 19 个间隔通过"
+      },
+      {
+        "name": "task-period",
+        "level": "L1",
+        "passed": true,
+        "detail": "周期 50ms ± 5ms, 39 个间隔通过"
+      },
+      {
+        "name": "can-status-presence",
+        "level": "L1",
+        "passed": true,
+        "detail": "通道 can0 在 0.5s 内出现 11 帧"
+      }
+    ]
+  },
+  "fix_history": [
+    {
+      "iteration": 1,
+      "trigger": "JUDGE_FAILED",
+      "action": "replace_file",
+      "path": "src/heartbeat.c",
+      "explanation": "心跳周期宏定义错误，应为100ms。同时需修改 src/scheduler.c 中 TASK_PERIOD_MS 为 50。",
+      "branch": "auto-verify/main/6cb45411/run-20260818-183758-ef6046-fix-001",
+      "verdict_note": "heartbeat-period: 期望 100ms ± 5ms, 观测异常间隔 [80.0, 80.0, 80.0, 80.0, 80.0]; task-period: 期望 50ms ± 5ms, 观测异常间隔 [30.0, 30.0, 30.0, 30.0, 30.0]"
+    },
+    {
+      "iteration": 2,
+      "trigger": "JUDGE_FAILED",
+      "action": "replace_file",
+      "path": "src/scheduler.c",
+      "explanation": "任务周期定义为30ms，与期望的50ms不符，修正为50ms",
+      "branch": "auto-verify/main/6cb45411/run-20260818-183758-ef6046-fix-002",
+      "verdict_note": "task-period: 期望 50ms ± 5ms, 观测异常间隔 [30.0, 30.0, 30.0, 30.0, 30.0]"
+    }
+  ]
+}
