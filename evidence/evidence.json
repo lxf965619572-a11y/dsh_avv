@@ -1,0 +1,96 @@
+{
+  "schema": "avv.evidence/1",
+  "task_id": "20260818-171920-5fa5b8",
+  "repo": "dsh_avv",
+  "branch": "main",
+  "old_sha": "5945d0c34fed86039105874d04602051de12d4f5",
+  "new_sha": "b005703ba8792e3c0a8c15c6d86703a45ef2e205",
+  "generated_at": "2026-08-18T17:19:31+0800",
+  "environment": {
+    "host": "DESKTOP-1S03SMD",
+    "python": "3.14.6",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "git": "git version 2.55.0.windows.4",
+    "builder": "mock",
+    "avv": "0.1.0"
+  },
+  "diff": {
+    "files": 1,
+    "added": 1,
+    "deleted": 1,
+    "changed": [
+      {
+        "path": "src/heartbeat.c",
+        "status": "M",
+        "added": 1,
+        "deleted": 1
+      }
+    ]
+  },
+  "modules": {
+    "app": [
+      "src/heartbeat.c"
+    ]
+  },
+  "build": {
+    "ok": true,
+    "builder": "mock",
+    "artifacts": {
+      "build/firmware.bin": "f1eb7e99d11130879245d40c2e030abaaf92a3dd9205f7158c328a0125fa13cd"
+    },
+    "duration_s": 0.016
+  },
+  "verdict": {
+    "level": "HIL",
+    "result": "ALL_PASS",
+    "note": "全部判据通过 | 共 1 次修复尝试 | 最后修复分支: auto-verify/main/b005703b/run-20260818-171920-5fa5b8-fix-001",
+    "fix_history": [
+      {
+        "iteration": 1,
+        "trigger": "JUDGE_FAILED",
+        "action": "replace_file",
+        "path": "src/heartbeat.c",
+        "explanation": "心跳周期宏定义错误，应为100ms，修正为100。",
+        "branch": "auto-verify/main/b005703b/run-20260818-171920-5fa5b8-fix-001",
+        "verdict_note": "heartbeat-period: 期望 100ms ± 5ms, 观测异常间隔 [1000.0]"
+      }
+    ],
+    "oracle_results": [
+      {
+        "name": "heartbeat-presence",
+        "level": "L0",
+        "passed": true,
+        "detail": "通道 serial0 在 1.0s 内出现 11 帧"
+      },
+      {
+        "name": "heartbeat-crc",
+        "level": "L0",
+        "passed": true,
+        "detail": "CRC 校验: 20 帧全部通过"
+      },
+      {
+        "name": "heartbeat-period",
+        "level": "L1",
+        "passed": true,
+        "detail": "周期 100ms ± 5ms, 19 个间隔通过"
+      },
+      {
+        "name": "can-status-presence",
+        "level": "L1",
+        "passed": true,
+        "detail": "通道 can0 在 0.5s 内出现 11 帧"
+      }
+    ]
+  },
+  "fix_history": [
+    {
+      "iteration": 1,
+      "trigger": "JUDGE_FAILED",
+      "action": "replace_file",
+      "path": "src/heartbeat.c",
+      "explanation": "心跳周期宏定义错误，应为100ms，修正为100。",
+      "branch": "auto-verify/main/b005703b/run-20260818-171920-5fa5b8-fix-001",
+      "verdict_note": "heartbeat-period: 期望 100ms ± 5ms, 观测异常间隔 [1000.0]"
+    }
+  ]
+}
