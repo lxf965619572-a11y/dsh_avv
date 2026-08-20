@@ -1,10 +1,10 @@
 {
   "generator": "avv.mock-builder",
-  "sources": 4,
-  "tree_sha256": "23787dda81606071500cfb8539cd469544177c25a5f475c48f25fe37fa84ea61",
+  "sources": 5,
+  "tree_sha256": "7395d9358dc9bed6d4eecf0f3e62e50767bef6a406331d4baa43269642649dae",
   "firmware_config": {
     "heartbeat_period_ms": 87,
     "task_period_ms": 30,
-    "uart_baudrate": 9600
+    "uart_baudrate": 115200
   }
 }
