@@ -1,7 +1,7 @@
 {
   "generator": "avv.mock-builder",
   "sources": 5,
-  "tree_sha256": "29fa808bda61a1f1cbdd081ec74ba96bf573826d09ec36d297301ce41a67d44a",
+  "tree_sha256": "d15aa6d823b90affc1700e2556955b50f68afd4bd670e8359516d9ac7129e39c",
   "firmware_config": {
     "heartbeat_period_ms": 10,
     "task_period_ms": 30,
