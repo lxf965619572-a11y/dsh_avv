@@ -1,0 +1,96 @@
+{
+  "schema": "avv.evidence/1",
+  "task_id": "20260820-204524-623778",
+  "repo": "dsh_avv",
+  "branch": "main",
+  "old_sha": "",
+  "new_sha": "6cb45411d9aaedc93def1de2de6b2cda767623c6",
+  "generated_at": "2026-08-20T20:50:29+0800",
+  "environment": {
+    "host": "DESKTOP-1S03SMD",
+    "python": "3.14.6",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "git": "git version 2.55.0.windows.4",
+    "builder": "mock",
+    "avv": "0.1.0"
+  },
+  "diff": {
+    "files": 4,
+    "added": 21,
+    "deleted": 0,
+    "changed": [
+      {
+        "path": "src/driver/uart.c",
+        "status": "A",
+        "added": 5,
+        "deleted": 0
+      },
+      {
+        "path": "src/heartbeat.c",
+        "status": "A",
+        "added": 5,
+        "deleted": 0
+      },
+      {
+        "path": "src/main.c",
+        "status": "A",
+        "added": 6,
+        "deleted": 0
+      },
+      {
+        "path": "src/scheduler.c",
+        "status": "A",
+        "added": 5,
+        "deleted": 0
+      }
+    ]
+  },
+  "modules": {
+    "driver": [
+      "src/driver/uart.c"
+    ],
+    "heartbeat": [
+      "src/heartbeat.c"
+    ],
+    "app": [
+      "src/main.c"
+    ],
+    "scheduler": [
+      "src/scheduler.c"
+    ]
+  },
+  "build": {
+    "ok": false,
+    "builder": "mock",
+    "artifacts": {},
+    "duration_s": 0.0
+  },
+  "verdict": {
+    "level": "STATIC_ONLY",
+    "result": "FIX_LOOP_ENDED",
+    "note": "未进入判定阶段 | 共 1 次修复尝试",
+    "fix_history": [
+      {
+        "iteration": 1,
+        "trigger": "JUDGE_FAILED",
+        "action": "no_fix",
+        "path": "",
+        "explanation": "LLM 调用异常: The read operation timed out",
+        "branch": "",
+        "verdict_note": "heartbeat-period: 期望 100ms ± 15ms, 观测异常间隔 [80.0, 80.0, 80.0, 80.0, 80.0]; task-period: 期望 50ms ± 15ms, 观测异常间隔 [30.0, 30.0, 20.0, 20.0, 20.0]"
+      }
+    ],
+    "oracle_results": []
+  },
+  "fix_history": [
+    {
+      "iteration": 1,
+      "trigger": "JUDGE_FAILED",
+      "action": "no_fix",
+      "path": "",
+      "explanation": "LLM 调用异常: The read operation timed out",
+      "branch": "",
+      "verdict_note": "heartbeat-period: 期望 100ms ± 15ms, 观测异常间隔 [80.0, 80.0, 80.0, 80.0, 80.0]; task-period: 期望 50ms ± 15ms, 观测异常间隔 [30.0, 30.0, 20.0, 20.0, 20.0]"
+    }
+  ]
+}
